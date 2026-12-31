@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales sheet to insights</title>
+<meta name="claude:search" content="A tool that turns a sales file (CSV or Excel) into charts, customer groups, a best customer list and three next steps. A person uploads a sheet or explores the made-up spice shop sample. Looks like a pink bill book with a stub for settings and a bill for results. Also known as RFM segmentation or sales dashboard.">
+<meta name="description" content="Upload a sales sheet and see who your best customers are, who is slipping away and three things to do next. The file stays on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="bill.css">
+<link rel="stylesheet" href="sales.css">
+</head>
+<body>
+<header class="top wrap">
+  <h1>Sales sheet to insights</h1>
+  <p>Add your sales sheet to see who your best customers are, who is slipping away and three things to do next.</p>
+</header>
+
+<main class="wrap">
+  <div class="book">
+    <section class="stub" aria-label="Your sheet">
+      <div class="drop" id="drop">
+        <h3 id="sheetName">Sample spice shop</h3>
+        <p class="note" id="sheetNote">Made-up sales, so you can see how it works.</p>
+        <label class="btn main wide pickfile" for="file">Choose a sales sheet</label>
+        <input type="file" id="file" class="sr" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        <p class="note">CSV or Excel, one sale on each row. It is read on your device and never uploaded.</p>
+        <button class="link" id="useSample" hidden>Go back to the sample</button>
+      </div>
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <details id="columns" hidden>
+        <summary>Your columns</summary>
+        <p class="note" id="columnsNote">Matched from your headings. Change any that look wrong.</p>
+        <div class="fields" id="columnFields"></div>
+      </details>
+      <details id="settings" open>
+        <summary>Your rules</summary>
+        <div class="fields">
+          <div><label for="late">At-Risk after this many days without buying</label><input type="number" id="late" inputmode="numeric" min="1" max="3650" step="1"></div>
+          <div><label for="lost">Lost after this many days</label><input type="number" id="lost" inputmode="numeric" min="2" max="7300" step="1"></div>
+          <div><label for="oneIn">How many customers say yes to a message</label>
+            <select id="oneIn"><option value="3">1 in 3</option><option value="5" selected>1 in 5</option><option value="10">1 in 10</option><option value="20">1 in 20</option></select></div>
+          <div><label for="currency">Currency</label>
+            <select id="currency"><option value="INR">₹ Indian rupee</option><option value="AED">AED UAE dirham</option><option value="USD">$ US dollar</option><option value="GBP">£ British pound</option><option value="EUR">€ Euro</option><option value="">No symbol</option></select></div>
+        </div>
+        <button class="link" id="resetRules" hidden>Use the suggested days</button>
+      </details>
+      <div id="quality"></div>
+    </section>
+    <div class="holes" aria-hidden="true"></div>
+    <section class="bill" id="bill" aria-label="What your sales say" aria-live="polite" aria-busy="false"></section>
+  </div>
+  <div class="torn" aria-hidden="true"></div>
+</main>
+
+<section class="how wrap" aria-labelledby="howTitle">
+  <h2 id="howTitle">How each number is worked out</h2>
+  <div class="cols">
+    <div><h3>Customer groups</h3><p>Three facts about each customer: how recently they bought, how many orders they made and how much they spent. Analysts call this RFM. Recent buyers are Champions (3 or more orders and in the top quarter by spend), Loyal (2 or more orders) or New (1 order). Quiet buyers are At-Risk, then Lost.</p></div>
+    <div><h3>When a customer counts as late</h3><p>We take the usual wait between two purchases for each repeat customer, then the middle value across all of them. Twice that wait, rounded up to the next 5 days, is At-Risk. Double that again is Lost. You can type your own days instead.</p></div>
+    <div><h3>Today</h3><p>Days are counted back from the last sale in the sheet, not from today's date, so an older sheet still gives a fair picture.</p></div>
+    <div><h3>What a step could bring</h3><p>Each customer's average order, added up, then divided by how many you expect to say yes. 1 in 5 is only a starting guess. Change it to match your own experience.</p></div>
+    <div><h3>Orders</h3><p>Rows with the same invoice number are one order. Without an invoice column, everything a customer bought on one day is one order.</p></div>
+    <div><h3>What this can't tell you</h3><p>It shows what happened, not why. It doesn't know about profit, holidays or a customer who moved away. Check with the customer before you act on a guess.</p></div>
+  </div>
+</section>
+<footer class="wrap"><p>Made by Saud EK, BBA in Business Analytics and Digital Marketing, using AI tools. <a href="https://www.linkedin.com/in/saudek">LinkedIn</a></p></footer>
+
+<script src="sample/sample-sales.js"></script>
+<script src="read-file.js"></script>
+<script src="money.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

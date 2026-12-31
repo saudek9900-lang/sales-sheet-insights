@@ -1,0 +1,65 @@
+.sr { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.sr:focus-visible { outline: none; }
+.pickfile { margin: 16px 0 10px; }
+.drop:has(#file:focus-visible) .pickfile { outline: 3px solid var(--mark); outline-offset: 2px; }
+.pickfile { color: var(--sheet); font-size: 17px; }
+.drop.over { outline: 3px dashed var(--mark); outline-offset: 10px; }
+#sheetName { overflow-wrap: anywhere; }
+.fields { display: grid; gap: 14px; margin-top: 12px; }
+#quality ul { padding-left: 18px; }
+#quality li { margin-top: 6px; }
+
+.finding { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; }
+.finding .stamp { margin: 6px 8px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 18px; }
+.facts dt { font-size: 15px; color: var(--soft); }
+.facts dd { font-size: 24px; font-weight: 700; font-stretch: 105%; color: var(--text); line-height: 1.2; }
+
+.readout { min-height: 25px; margin-top: 12px !important; color: var(--text) !important; font-weight: 600; }
+.months { display: flex; align-items: flex-end; gap: 2px; height: 190px; margin-top: 8px; border-bottom: 1px solid var(--soft); touch-action: pan-y; }
+.months i { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.months i::before { content: ''; width: min(100%, 24px); height: var(--h); min-height: var(--min, 0); background: var(--mark); border-radius: 4px 4px 0 0; }
+.months i.part-month::before { opacity: .45; }
+.months.pick i:not(.on)::before { opacity: .35; }
+.axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 15px; color: var(--soft); }
+
+.bars { list-style: none; padding: 0; margin-top: 14px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 7px 0; }
+.bars .bar { height: 16px; }
+.bars .bar i { display: block; height: 100%; width: var(--w); min-width: 2px; background: var(--mark); border-radius: 0 4px 4px 0; }
+
+.groups { display: grid; gap: 0; margin-top: 14px; }
+.groups button { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; cursor: pointer; }
+.groups button[aria-pressed=true] { background: var(--wash); box-shadow: inset 0 0 0 2px var(--ink); border-radius: 6px; }
+.groups b { flex: 0 0 104px; color: var(--ink); font-size: 18px; }
+.groups .bar { flex: 1 1 60px; height: 16px; }
+.groups .bar i { display: block; height: 100%; width: var(--w); min-width: 2px; background: var(--mark); border-radius: 0 4px 4px 0; }
+.groups .risk .bar i { background: var(--stamp); }
+.groups .n { flex: 0 0 104px; font-size: 16px; }
+.groups small { flex: 0 0 100%; font-size: 15px; color: var(--soft); }
+
+.listhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-top: 24px; }
+.people td:first-child { overflow-wrap: anywhere; }
+.people small { display: block; font-size: 15px; color: var(--soft); }
+.people .date { white-space: nowrap; }
+
+.steps { list-style: none; padding: 0; margin-top: 16px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--rule); }
+.steps li::before { content: counter(s); font-size: 38px; font-weight: 800; font-stretch: 118%; line-height: 1; color: var(--stamp); }
+.steps p { margin-top: 6px; max-width: 62ch; }
+.steps .note { margin-top: 8px; }
+.empty { padding: 40px 0; }
+.empty p { margin-top: 10px; max-width: 50ch; }
+.example { margin-top: 18px; max-width: 460px; }
+
+@media (max-width: 600px) {
+  .finding { grid-template-columns: minmax(0, 1fr); }
+  .finding .stamp { margin: 4px 0 6px 4px; }
+  .months { height: 150px; }
+  .bars li { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .bars .bar { order: 3; flex: 0 0 100%; height: 12px; }
+  .groups b { flex-basis: 92px; }
+  .groups .n { flex-basis: 84px; }
+  .people th, .people td { padding-right: 6px; }
+  .people .n { padding: 10px 0 10px 6px; }
+}

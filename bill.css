@@ -1,0 +1,89 @@
+/* The look the three tools share: a bill book. The narrow stub holds what you fill in,
+   the bill holds the answer, and a line of punched holes sits between them. */
+:root {
+  color-scheme: light dark;
+  --slip: light-dark(#ffb2c6, #3b1022);
+  --sheet: light-dark(#fffdfd, #230a15);
+  --ink: light-dark(#1b2280, #dfe1ff);
+  --text: light-dark(#1d1f3a, #f3e9ee);
+  --soft: light-dark(#575a7c, #c3aab6);
+  --rule: light-dark(#d5d7ea, #532b3c);
+  --mark: light-dark(#2f3cc0, #a3adff);
+  --wash: light-dark(#eceefc, #3a1a2a);
+  --stamp: light-dark(#c4102f, #ff8093);
+  --field: light-dark(#ffffff, #2f101e);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--slip); color: var(--text); font: 17px/1.5 'Anek Latin', 'Trebuchet MS', sans-serif; overflow-x: clip; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+h1, h2, h3, .big { color: var(--ink); font-stretch: 118%; font-weight: 800; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5.4vw, 50px); letter-spacing: -.02em; }
+h2 { font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -.015em; }
+h3 { font-size: 20px; font-stretch: 110%; }
+a { color: inherit; text-underline-offset: 3px; }
+.top { padding-block: 32px 24px; }
+.top p { max-width: 56ch; margin-top: 12px; font-size: 19px; line-height: 1.4; color: var(--ink); }
+
+/* the bill book */
+.book { display: grid; grid-template-columns: 300px 18px minmax(0, 1fr); align-items: stretch; }
+.stub, .bill { background: var(--sheet); padding: 24px; }
+.bill { padding: 28px 32px 36px; position: relative; }
+.holes { background: radial-gradient(circle, var(--slip) 4px, transparent 4.6px) center / 18px 18px, var(--sheet); }
+.torn { height: 12px; background: linear-gradient(135deg, var(--sheet) 50%, transparent 50.5%) 0 0 / 12px 12px, linear-gradient(225deg, var(--sheet) 50%, transparent 50.5%) 0 0 / 12px 12px; }
+.stub > * + * { margin-top: 20px; }
+.part { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--rule); }
+.part > p { max-width: 64ch; margin-top: 6px; color: var(--soft); }
+.stub summary { font-size: 20px; font-stretch: 110%; font-weight: 800; }
+.note { font-size: 15px; line-height: 1.42; color: var(--soft); }
+
+/* the rubber stamp */
+.stamp { display: inline-block; padding: 8px 14px 7px; border: 3px solid var(--stamp); border-radius: 7px; outline: 1px solid var(--stamp); outline-offset: -7px; color: var(--stamp); font-weight: 700; font-stretch: 112%; line-height: 1.1; transform: rotate(-3deg); text-align: center; }
+.stamp b { display: block; font-size: 30px; font-weight: 800; }
+
+/* controls */
+label, .label { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+input, select, button { font: inherit; color: inherit; }
+input[type=text], input[type=number], select { width: 100%; height: 46px; margin-top: 5px; padding: 0 12px; border: 1.5px solid var(--soft); border-radius: 6px; background: var(--field); font-size: 17px; }
+select { appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 19px) 20px, calc(100% - 13px) 20px; background-size: 6px 6px; background-repeat: no-repeat; text-overflow: ellipsis; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 18px; border: 1.5px solid var(--ink); border-radius: 6px; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; text-align: center; }
+.btn.main { background: var(--ink); color: var(--sheet); }
+.btn.wide { width: 100%; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; cursor: pointer; text-align: left; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.problem { padding: 14px 16px; border: 2px solid var(--stamp); border-radius: 6px; color: var(--stamp); font-weight: 600; line-height: 1.4; }
+[hidden] { display: none !important; }
+
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { font-size: 15px; font-weight: 600; color: var(--soft); }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.n, td.n { padding-right: 0; padding-left: 12px; }
+summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ink); cursor: pointer; }
+summary::before { content: ''; width: 9px; height: 9px; margin-right: 12px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); }
+details[open] > summary::before { transform: rotate(45deg); }
+
+.how { padding-block: 40px 16px; }
+.how .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 40px; margin-top: 20px; }
+.how p, .how li { color: var(--text); }
+.how h3 { margin-bottom: 6px; }
+footer { padding-block: 24px 40px; color: var(--ink); font-size: 16px; }
+footer p { padding-top: 16px; border-top: 1.5px dashed var(--ink); }
+
+@media (max-width: 860px) {
+  .top { padding-block: 24px 20px; }
+  .top p { font-size: 18px; }
+  .book { grid-template-columns: minmax(0, 1fr); }
+  .holes { height: 18px; }
+  .stub, .bill { padding: 20px 18px; }
+  .bill { padding-bottom: 28px; }
+  .wrap { padding-inline: 12px; }
+  .top.wrap, .how.wrap, footer.wrap { padding-inline: 30px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp.hit { animation: hit .28s cubic-bezier(.2, .9, .3, 1.2); }
+  @keyframes hit { from { transform: rotate(-9deg) scale(1.7); opacity: 0; } }
+}
