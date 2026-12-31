@@ -2,6 +2,8 @@
 
 Upload a sales sheet and see who your best customers are, who is slipping away and three things to do next.
 
+**Try it live:** [sales-sheet-insights.vercel.app](https://sales-sheet-insights.vercel.app)
+
 ## The business question
 
 Most small businesses keep a list of sales, but the list doesn't say who to call this week. This tool answers three questions:
