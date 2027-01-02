@@ -6,7 +6,7 @@ Upload a sales sheet and see who your best customers are, who is slipping away a
 
 ## The business question
 
-Most small businesses keep a list of sales, but the list doesn't say who to call this week. This tool answers three questions:
+Most businesses keep a list of sales, but the list doesn't say who to call this week. This tool answers three questions:
 
 1. Which customers bring in most of the money?
 2. Who used to buy often and has gone quiet?
